@@ -2,6 +2,10 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.17.1](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.1) - 2026-11-29
+
+- 新增缩略图总览，方便查找 NPC 与路人
+
 ## [1.17.0](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.0) - 2026-11-28
 
 - 网页端与客户端新增 扩展/NPC/路人 图鉴分类
