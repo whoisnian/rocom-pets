@@ -2,6 +2,12 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.17.0](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.0) - 2026-11-28
+
+- 网页端与客户端新增 扩展/NPC/路人 图鉴分类
+- 多显示器时支持设定活动屏幕
+- 降低多宠物时的打招呼频率
+
 ## [1.16.2](https://github.com/whoisnian/rocom-pets/releases/tag/1.16.2) - 2026-11-20
 
 - 同步游戏更新，补充 陪伴阿布的样子
