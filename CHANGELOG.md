@@ -2,6 +2,12 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.17.2](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.2) - 2026-12-01
+
+- 托盘菜单新增问题诊断，方便排查导出问题
+- 修复旧版 windows 上导出器启动失败
+- 动图导出支持截取片段
+
 ## [1.17.1](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.1) - 2026-11-29
 
 - 新增缩略图总览，方便查找 NPC 与路人
