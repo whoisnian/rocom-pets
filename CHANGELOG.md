@@ -2,6 +2,11 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.18.1](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.1) - 2026-12-05
+
+- 修复 iphone 上网页端预览问题
+- 修复 windows 上巡天幻星渲染崩溃
+
 ## [1.18.0](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.0) - 2026-12-05
 
 - 新增 mp4 绿幕/蓝幕导出格式，动图与贴纸新增 1024 尺寸
