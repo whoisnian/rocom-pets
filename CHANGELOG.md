@@ -2,6 +2,12 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.18.0](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.0) - 2026-12-05
+
+- 新增 mp4 绿幕/蓝幕导出格式，动图与贴纸新增 1024 尺寸
+- 缩略图总览显示每种宠物的全部形态
+- 宠物加载速度优化，网页端帧率提升
+
 ## [1.17.2](https://github.com/whoisnian/rocom-pets/releases/tag/1.17.2) - 2026-12-01
 
 - 托盘菜单新增问题诊断，方便排查导出问题
