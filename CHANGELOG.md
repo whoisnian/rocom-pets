@@ -2,6 +2,12 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.18.2](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.2) - 2026-12-07
+
+- 路人图鉴补充资产树中尚未被使用的模型
+- 兼容模式抗锯齿效果优化，模型动作过渡优化
+- NPC 及路人的英文翻译补充
+
 ## [1.18.1](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.1) - 2026-12-05
 
 - 修复 iphone 上网页端预览问题
