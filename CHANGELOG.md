@@ -2,6 +2,12 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.18.3](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.3) - 2026-12-12
+
+- 同步游戏更新 风铃鲨、点点、涟漪白发路路 新增模型
+- 网页端 NPC 和路人贴图体积优化，补充可用头像
+- 应用图标从 claude 随便搓的换成 gemini 随便搓的
+
 ## [1.18.2](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.2) - 2026-12-07
 
 - 路人图鉴补充资产树中尚未被使用的模型
