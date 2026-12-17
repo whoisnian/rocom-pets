@@ -2,6 +2,11 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.18.4](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.4) - 2026-12-17
+
+- 桌宠添加心情值，点击托盘图标或在托盘菜单中选择可可果喂食
+- 同步游戏模型与动作更新
+
 ## [1.18.3](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.3) - 2026-12-12
 
 - 同步游戏更新 风铃鲨、点点、涟漪白发路路 新增模型
