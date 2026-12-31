@@ -62,6 +62,7 @@
 | GET | `/v1/status` | `get_status` | 全局状态 |
 | PATCH | `/v1/settings` | `update_settings` | 改全局设置 |
 | POST | `/v1/recall` | `recall_pets` | 把宠物都召回主屏 |
+| POST | `/v1/fruit` | `drop_fruit` | 从主屏上方丢一颗可可果 |
 | POST | `/v1/reload` | `reload` | 重读配置与阵容 |
 | POST | `/v1/quit` | (无) | 退出桌宠 |
 | GET | `/v1/pets` | `list_pets` | 在场宠物 |
@@ -73,6 +74,7 @@
 | POST | `/v1/pets/{uid}/play` | `play_action` | 播动作 |
 | POST | `/v1/pets/{uid}/emote` | `show_emote` | 头顶表情 |
 | POST | `/v1/pets/{uid}/move` | `move_pet` | 走过去 |
+| POST | `/v1/pets/{uid}/feed` | `feed_pet` | 喂一颗可可果 |
 | GET | `/v1/catalog` | `search_catalog` | 查图鉴 |
 | GET | `/v1/packs` | `list_packs` | 已导出的包 |
 | GET | `/v1/vocab` | `get_vocabulary` | 各参数的可选值 |
@@ -96,13 +98,19 @@
   "passthrough": false,
   "balloon_talk": true,
   "battle_fx": true,
+  "feeding": true,
+  "active_area": "all",
   "pets": 2,
   "screens": [{ "name": "DP-1", "x": 0.0, "y": 0.0, "width": 2560.0, "height": 1400.0 }]
 }
 ```
 
 `fps` 是整数,或 `"display"`(跟随屏幕刷新)。`muted` 在没有音频输出时是 `null`(`audio: false`)。
-`screens` 是去掉任务栏后的工作区,逻辑像素。
+`feeding` 是喂食开关(只读,在配置窗口里改)。
+`active_area` 是活动范围(只读,在托盘或配置窗口里改):`all` 无限制、`stay` 原地值守、`region` 划定区域、`screen` 指定屏幕。
+原地值守只管宠物自己不挪地方,`move` 照样叫得动它。
+`screens` 是去掉任务栏后的工作区,逻辑像素。指定了屏幕、划定了区域时只列那一块屏,宠物也只能站到它上面;
+划定了区域的,宠物还只在区域里活动(工作区照报整块)。
 
 **`PATCH /v1/settings`**:只改给出的那几项,返回改完后的全局状态。先校验全部参数,有一项不对就一项都不改。
 
@@ -118,6 +126,9 @@
 
 **`POST /v1/reload`**:`{"packs": true}` 时连包目录一起重扫(刚导出或删除了包之后用)。返回 `{"pets": 在场只数, "packs": 包目录里的包数}`。
 
+**`POST /v1/fruit`**:从主屏上方丢一颗可可果(同托盘左键),想吃的宠物会走过去或跑过去吃。→ `{"dropped": true, "limit": 台上最多几颗}`。
+台上已有 max(3, 宠物数) 颗回 `409 limit`;喂食开关关着回 `409 feeding_off`;共享素材是老版本导的、还没有可可果图标回 `409 no_asset`。
+
 **`POST /v1/recall`** → `{"recalled": 只数}`。**`POST /v1/quit`** → `{"quitting": true}`,随后桌宠与配置窗口退出。
 
 ### 宠物
@@ -130,7 +141,7 @@
   "slot": 0,
   "pack": "002-喵喵",
   "species": "喵喵",
-  "form": { "asset": "Gra_MiaoMiao1_001", "name": "喵喵" },
+  "form": { "asset": "Gra_MiaoMiao1_001", "name": "喵喵(本来的样子)" },
   "pet_ids": [3001],
   "random": false,
   "mutation": "异色+炫彩:3/33",
@@ -139,6 +150,7 @@
   "scale": 1.0,
   "voice": true,
   "voice_value": 0.0,
+  "mood": 50.0,
   "state": {
     "activity": "待机",
     "asleep": false,
@@ -155,8 +167,9 @@
 
 - `pack` 是包名(包目录里的目录名去掉扩展名);`pet_ids` 是当前形态对应的游戏宠物 id(`base_conf_id`),清单外的形态为空。
 - `random` = 还没孵化的「随机宠物」蛋。`mutation` 原样时是 `null`。
+- `mood`:心情 0~100,平时 50(取整)。喂食开关关着时停在原值不变。
 - `state.activity`:待机 / 行走 / 奔跑 / 下落 / 被拎着 / 被甩出去 / 飘下来 / 落定 / 反应 / 入睡 / 睡着 / 醒来。
-  「反应」= 正在播动作或表情。
+  「反应」= 正在播动作或表情;追可可果时是 走向可可果 / 奔向可可果 / 飞向可可果 / 吃可可果。
 
 **`GET /v1/pets/{uid}`**:同上,另加
 
@@ -179,6 +192,9 @@
 **`POST /v1/pets/{uid}/move`** `{"x": 0.3, "screen": "DP-1", "run": false}`:走(`run` = 跑)到那块屏的那个横向位置,
 到了回待机。`screen` 不填 = 它现在站的那块。只沿脚下连着的地面走,走不到的停在尽头。
 睡着时回 `409 asleep`(先 `play` 一个动作叫醒),被拎着、在半空、孵化中回 `409 busy`,形态没有走路动作回 `409 cannot_walk`。
+
+**`POST /v1/pets/{uid}/feed`**:直接喂一颗可可果(凑到嘴边吃,不用先丢,也不占台上的名额),心情 +25。→ `{"pet", "eating": true}`。
+心情满了不吃、摇摇头,回 `409 full`;睡着回 `409 asleep`;被拎着、在半空、孵化中或已经在吃回 `409 busy`;喂食开关关着回 `409 feeding_off`。
 
 **`POST /v1/pets`**:加一只上桌,返回它的详情(含新生成的 `uid`)。
 
@@ -246,6 +262,7 @@
 | 409 | `not_exported` | 包还没导出 |
 | 409 | `no_audio` | 没有音频输出,切不了静音 |
 | 409 | `asleep` / `busy` / `cannot_walk` | `move` 走不了的三种情况 |
+| 409 | `feeding_off` / `limit` / `no_asset` / `full` | 喂食开关关着、果子够多了、还没可可果素材、`feed` 时心情已满 |
 | 415 | `unsupported_media_type` | 带了请求体却不是 `application/json` |
 | 500 | `internal` | 桌宠内部出错(详见桌宠日志),如加的宠物上不了台 |
 | 503 | `overloaded` | 同时处理的请求太多 |

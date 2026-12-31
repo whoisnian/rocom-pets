@@ -2,6 +2,15 @@
 
 各版本的分发件(Linux / Windows 各一个可执行文件)见 [GitHub Releases](https://github.com/whoisnian/rocom-pets/releases)。
 
+## [1.19.0](https://github.com/whoisnian/rocom-pets/releases/tag/1.19.0) - 2026-12-31
+
+- 同步 S6 赛季共绘祈愿新宠物与炫彩效果
+- 增加宠物活动范围设置，支持原地值守或划定活动区域
+- 导出 gif 片段支持自动查找首尾、往返播放与过渡增强
+- 修复 windows 上高帧率时点击宠物无效
+- 优化宠物跳跃式奔跑的动作表现
+- 优化网页手机端界面布局
+
 ## [1.18.4](https://github.com/whoisnian/rocom-pets/releases/tag/1.18.4) - 2026-12-17
 
 - 桌宠添加心情值，点击托盘图标或在托盘菜单中选择可可果喂食
